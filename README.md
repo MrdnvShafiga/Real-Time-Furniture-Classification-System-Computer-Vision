@@ -36,8 +36,8 @@ Eyni mebelin müxtəlif bucaqlardan çəkilmiş bir neçə şəkli olduğu üç�
   * OpenCV ilə kadr oxuma, BGR→RGB çevrilməsi, validation ilə eyni preprocessing, softmax, confidence threshold (threshold-dan aşağıdırsa `"uncertain"`), ardıcıl kadrlar üzrə ehtimalların ortalaması (smoothing) və istəyə görə horizontal-flip TTA. Threshold validation setində seçilir (notebookda müqayisə mövcuddur).
 
 ### Nəticələr
+Model 1 774 şəkildən ibarət test setində **88.73% ümumi dəqiqlik (Accuracy)** və **0.830 Macro F1** nəticəsi göstərib (Dresser sinfində 0.980 F1-ə çatsa da, az nümunəli Coffee Table sinfində 0.339 F1 alıb). Real-time istifadə üçün validation setində `0.9` confidence threshold seçilib və bu həddə test setində kadrların **82.02%-i** qəbul edilərək **95.74% dəqiqlik** əldə olunub.
 
-........................
 ### Məhdudiyyətlər
 
 * Test və validation bir neçə obyektdən ibarətdir, tək split və tək seed ilə qiymətləndirilib (cross-validation yoxdur).
