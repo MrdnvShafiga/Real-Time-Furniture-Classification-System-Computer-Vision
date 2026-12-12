@@ -1,114 +1,27 @@
-# Real-Time-Furniture-Classification-System-Computer-Vision
-Bu layihədə müxtəlif bucaqlardan çəkilmiş mebel şəkillərini 6 kateqoriya üzrə (yataq, stul, jurnal masası, yemək masası, komod və divan) tanıyan dərin öyrənmə (Deep Learning) modeli qurulub.
+Bu layihədə müxtəlif bucaqlardan çəkilmiş mebel şəkillərini 6 kateqoriya üzrə (Bar Stool, Bed, Chair, Coffee Table, Dining Table, Dresser) tanıyan dərin öyrənmə modeli qurulub. Model ImageNet-də öyrədilmiş ConvNeXt-Base əsasında transfer learning ilə öyrədilib və OpenCV ilə real vaxtda (webcam / video / şəkil) istifadə oluna bilər.
 
-İstifadə olunan Data haqqında
+İstifadə olunan data
 
-Ümumi həcm: 6 sinif üzrə cəmi 10,364 şəkil.
+Mənbə: Kaggle, "Furniture Dataset for Multi-Angle AI Training". Cəmi 10 364 şəkil, 6 sinif:
 
-Siniflərin paylanması:
+Sinif	Şəkil sayı
+Bed	2 862
+Dining Table	2 355
+Dresser	1 974
+Bar Stool	1 665
+Chair	980
+Coffee Table	528
 
-Divan (Sofa): 2,904 şəkil
+Bölgü (data leakage-in qarşısı): eyni mebelin müxtəlif bucaqlardan çəkilmiş bir neçə şəkli olduğu üçün data təsadüfi yox, qovluq (obyekt) əsaslı bölünüb (hər sinif daxilində, seed=42): Train 6 973, Validation 1 617, Test 1 774 şəkil (təxminən 70/15/15). Notebookda hər sinif üçün qovluq sayı və splitlər arasında qovluq kəsişməsi olmadığı yoxlanılır.
 
-Stul (Chair): 2,718 şəkil
-
-Yemək masası (Dining Table): 1,861 şəkil
-
-Yataq (Bed): 1,244 şəkil
-
-Komod (Dresser): 1,109 şəkil
-
-Jurnal masası (Coffee Table): 528 şəkil
-
-Bölgü qaydası (Data Leakage-in qarşısının alınması): Datada eyni mebelin müxtəlif bucaqlardan çəkilmiş bir neçə şəkli olduğu üçün məlumatlar təsadüfi deyil, qovluq (obyekt) əsaslı bölünüb (70% Train - 6,973 şəkil, 15% Validation - 1,617 şəkil, 15% Test - 1,774 şəkil). Bu üsul eyni mebelin həm öyrənmə, həm də test dəstində yer almasının qarşısını alır.
-
-Nələr edilib?
-Data Hazırlığı: Şəkillər 224x224 ölçüsünə gətirilib, ImageNet standartlarına uyğun normallaşdırılıb. Öyrənmə dəstinə üfüqi çevirmə (Horizontal Flip), fırlanma (Rotation) və rəng tənzimləmələri (Color Jitter) tətbiq olunub.
-
-Model Arxitekturası: Transfer Learning yanaşması ilə öncədən öyrədilmiş ConvNeXt-Base modelindən istifadə edilib və son çıxış təbəqəsi 6 sinfə uyğunlaşdırılıb.
-
-İki mərhələli təlim (Two-Stage Fine-Tuning):
-
-1-ci mərhələ: Modelin əsas hissəsi dondurulub və yalnız yeni əlavə olunan təsnifat təbəqəsi 1e-3 öyrənmə sürəti (learning rate) ilə 4 epox öyrədilib.
-
-2-ci mərhələ: Modelin son iki bloku (features[-2:]) açılıb və bütün sistem 1e-5 öyrənmə sürəti ilə daha 4 epox incə tənzimlənib (fine-tuning). Ən yaxşı validation nəticəsi verən çəkilər yadda saxlanılıb.
-
-Əldə olunan nəticələr
-1-ci mərhələ Validation Accuracy: 87.45%
-
-2-ci mərhələ Validation Accuracy: 88.37%
-
-Yekun Test Accuracy: 89.46%
-
-Macro F1-Score: 0.846
-
-Siniflər üzrə F1-Score göstəriciləri:
-
-Komod (Dresser): 0.985
-
-Yataq (Bed): 0.979
-
-Divan (Sofa): 0.946
-
-Stul (Chair): 0.903
-
-Yemək masası (Dining Table): 0.851
-
-Jurnal masası (Coffee Table): 0.412 (Bu sinifdə şəkil sayının az olması və jurnal masalarının vizual olaraq yemək masaları ilə qarışdırılması nəticəni aşağı salıb).
-
-
-
-
-ENG:
-
-In this project, a Deep Learning model was built to recognize furniture images taken from various angles across 6 categories (bed, chair, coffee table, dining table, dresser, and sofa).
-
-About the Data Used
-
-Total volume: A total of 10,364 images across 6 classes.
-
-Class distribution:
-
-Sofa: 2,904 images
-
-Chair: 2,718 images
-
-Dining Table: 1,861 images
-
-Bed: 1,244 images
-
-Dresser: 1,109 images
-
-Coffee Table: 528 images
-
-Splitting rule (Preventing Data Leakage): Because the dataset contains multiple images of the same piece of furniture taken from different angles, the data was split based on folders (objects) rather than randomly (70% Train - 6,973 images, 15% Validation - 1,617 images, 15% Test - 1,774 images). This method prevents the same piece of furniture from appearing in both the training and test sets.
-
-What Was Done? Data Preparation: The images were resized to 224x224 and normalized according to ImageNet standards. Horizontal Flip, Rotation, and Color Jitter were applied to the training set.
-
-Model Architecture: Using a Transfer Learning approach, a pre-trained ConvNeXt-Base model was utilized, and the final output layer was adapted to 6 classes.
-
-Two-Stage Fine-Tuning:
-
-Stage 1: The base part of the model was frozen, and only the newly added classification layer was trained for 4 epochs with a learning rate of 1e-3.
-
-Stage 2: The last two blocks of the model (features[-2:]) were unfrozen, and the entire system was fine-tuned for another 4 epochs with a learning rate of 1e-5. The weights that yielded the best validation result were saved.
-
-Obtained Results Stage 1 Validation Accuracy: 87.45%
-
-Stage 2 Validation Accuracy: 88.37%
-
-Final Test Accuracy: 89.46%
-
-Macro F1-Score: 0.846
-
-F1-Score metrics by class:
-
-Dresser: 0.985
-
-Bed: 0.979
-
-Sofa: 0.946
-
-Chair: 0.903
+Nələr edilib
+Preprocessing: Validation/Test üçün ConvNeXt-in öz transformu (weights.transforms(): resize, 224×224 center crop, ImageNet normalizasiyası). Train üçün: RandomResizedCrop(224, scale=0.6–1.0), RandomHorizontalFlip, ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2) və ImageNet normalizasiyası.
+Model: ImageNet-1K üzərində öyrədilmiş ConvNeXt-Base, son Linear qatı 6 sinfə uyğunlaşdırılıb. Loss: CrossEntropyLoss.
+İki mərhələli təlim (AdamW + cosine annealing):
+1-ci mərhələ: backbone dondurulub, yalnız yeni təsnifat qatı öyrədilir. lr = 1e-3, 4 epox.
+2-ci mərhələ: features[-2:] açılıb, lr = 1e-5, 4 epox.
+Hər mərhələdə CosineAnnealingLR (hər batch-dan sonra addım), batch size 32, seed=42. Ən yaxşı validation accuracy verən çəkilər saxlanılır (2-ci mərhələ 1-ci mərhələnin ən yaxşısından başlayır).
+Real-time inference (realtime_inference.py): OpenCV ilə kadr oxuma, BGR→RGB, validation ilə eyni preprocessing, softmax, confidence threshold (threshold aşağıdırsa "uncertain"), ardıcıl kadrlar üzrə ehtimalların ortalaması (smoothing), istəyə görə horizontal-flip TTA. Threshold validation setində seçilir (notebookda cədvəl var).
 
 Dining Table: 0.851
 
