@@ -37,10 +37,7 @@ Eyni mebelin müxtəlif bucaqlardan çəkilmiş bir neçə şəkli olduğu üç�
 
 ### Nəticələr
 
-<!-- RESULTS_AZ:START -->
-Nəticələr hələ yenilənməyib. Notebooku GPU-da başdan sona işlədin, sonra `python make_readme_results.py` əmrini icra edin: bu bölmə `results.json` faylındakı real rəqəmlərlə avtomatik doldurulacaq.
-<!-- RESULTS_AZ:END -->
-
+........................
 ### Məhdudiyyətlər
 
 * Test və validation bir neçə obyektdən ibarətdir, tək split və tək seed ilə qiymətləndirilib (cross-validation yoxdur).
